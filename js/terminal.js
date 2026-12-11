@@ -86,8 +86,9 @@
     for (const h of htmlLines) { line(h, cls); await sleep(delay); }
   }
 
-  function flash() {
+  function flash(color = "") {
     const f = $("#flash");
+    f.style.background = color;
     f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
   }
 
@@ -518,9 +519,17 @@
     const cmd = COMMANDS[name.toLowerCase()];
     if (!cmd) {
       const guess = closest(name.toLowerCase());
+      screen.classList.add("shake");
+      flash("var(--err)");
+      setTimeout(() => screen.classList.remove("shake"), 500);
+      const shown = name.length > 30 ? name.slice(0, 30) + "…" : name;
+      const el = await decode(`✖ INVALID COMMAND: "${shown}"`, "err bold");
+      el.innerHTML = `<span class="err-box">${esc(el.textContent)}</span>`;
       await type(
-        `<span class="err">psh: command not found: ${esc(name)}</span>` +
-          (guess ? ` <span class="dim">— did you mean</span> ${chip(guess)}<span class="dim">?</span>` : ` <span class="dim">— try</span> ${chip("help")}`)
+        guess
+          ? `<span class="dim">psh: command not found. Did you mean</span> ${chip(guess)}<span class="dim">?</span>`
+          : `<span class="dim">psh: command not found. Type</span> ${chip("help")} <span class="dim">to see what I can do.</span>`,
+        { speed: 10 }
       );
       return;
     }
@@ -598,7 +607,7 @@
     if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
   }
 
-  input.addEventListener("input", renderInput);
+  input.addEventListener("input", () => { renderInput(); scrollDown(); });
   input.addEventListener("keyup", renderInput);
   input.addEventListener("click", renderInput);
 
@@ -606,6 +615,8 @@
     if (busy) return;
     if (e.key === "Enter") {
       e.preventDefault();
+      e.stopPropagation(); // don't let this same keypress also trigger "skip animation"
+      if (e.repeat) return;
       const v = input.value || (firstCommand ? "help" : "");
       execute(v);
     } else if (e.key === "Tab" || (e.key === "ArrowRight" && input.selectionStart === input.value.length && ghostFor(input.value))) {
