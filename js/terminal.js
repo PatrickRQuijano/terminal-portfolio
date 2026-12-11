@@ -141,6 +141,12 @@
         await heading("SKILLS");
         for (const g of P.skills) {
           line(`<span class="accent2 bold">» ${esc(g.group)}</span>`);
+          if (g.tags) {
+            line(g.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(""));
+            await sleep(110);
+            gap();
+            continue;
+          }
           for (const s of g.items) {
             const el = line(
               `<div class="skill"><span>${esc(s.name)}</span><div class="bar"><i></i></div><span class="pct dim">0%</span></div>`
@@ -194,6 +200,8 @@
         for (const e of P.education) {
           await type(`<span class="ok">🎓</span> <span class="accent bold">${esc(e.school)}</span> <span class="dim">· ${esc(e.when)}</span>`);
           line(`   ${esc(e.degree)}`);
+          if (e.gpa) line(`   <span class="dim">GPA:</span> <span class="ok bold">${esc(e.gpa)}</span>`);
+          if (e.notes) await stagger(e.notes.map((n) => `   <span class="warn">★</span> ${esc(n)}`), 90);
         }
       },
     },
@@ -242,7 +250,7 @@
           `<span class="accent2">Shell</span>: psh 1.0 (patrick shell)`,
           `<span class="accent2">Theme</span>: ${document.documentElement.dataset.theme}`,
           `<span class="accent2">Resolution</span>: ${innerWidth}x${innerHeight}`,
-          `<span class="accent2">Languages</span>: ${P.skills[0].items.map((s) => esc(s.name)).join(", ")}`,
+          `<span class="accent2">Languages</span>: ${P.skills[0].items.slice(0, 5).map((s) => esc(s.name)).join(", ")}`,
           `<span class="accent2">Coffee</span>: ████████░░ 80%`,
           `<span class="swatches">${["--err", "--warn", "--ok", "--accent", "--accent2", "--fg", "--dim"].map((v) => `<span style="background:var(${v})"></span>`).join("")}</span>`,
         ];
