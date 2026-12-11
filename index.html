@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>patrick@portfolio:~</title>
+  <meta name="description" content="Patrick Quijano — an interactive terminal portfolio." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="window" id="window">
+    <header class="titlebar">
+      <span class="dot red" title="exit" data-cmd="exit"></span>
+      <span class="dot yellow" title="clear" data-cmd="clear"></span>
+      <span class="dot green" title="theme" data-cmd="theme"></span>
+      <span class="title" id="title">patrick@portfolio: ~</span>
+      <span class="clock" id="clock"></span>
+    </header>
+
+    <section class="screen" id="screen" aria-live="polite">
+      <div id="output"></div>
+      <div class="prompt-line hidden" id="prompt-line">
+        <span class="prompt" id="prompt"></span>
+        <span class="typed" id="typed"></span>
+      </div>
+      <input id="cmd" class="cmd-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input" />
+    </section>
+
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+  </main>
+
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <script src="js/data.js"></script>
+  <script src="js/terminal.js"></script>
+</body>
+</html>
